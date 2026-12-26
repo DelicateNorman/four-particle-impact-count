@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Counting near-critical impacts},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}MECHANICS \quad / \quad INELASTIC IMPACTS}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\la}{\lambda}
+\newcommand{\sg}{\sigma}
+\newcommand{\al}{\alpha}
+\newcommand{\rs}{r_*}
+\newcommand{\be}{\beta}
+{\sffamily\color{green}RESEARCH NOTE \quad / \quad A FINITE CERTIFICATE AND AN OPEN QUESTION}\par
+{\Huge\bfseries\color{ink}Counting near-critical impacts\\[2pt]in a line of four particles\par}
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{A question about finite resolution}
+Four equal particles move freely on a line, exchanging momentum through ordinary binary impacts. The incoming relative speed $g>0$ at an impact determines its coefficient of restitution. Use natural logarithms. Our model law at speeds $g\le1$ is
+\[
+ r(g)=\rs+\frac{1}{(12+\log(1/g))^2},\qquad
+ \rs=0.191659578392766949\ldots .
+\]
+The constant $\rs$ is the candidate collapse threshold from earlier work on constant restitution [1,2]. Section 1 specifies it exactly. We use dimensionless speeds and $\sum_{i=1}^4 v_i^2\le1/2$ initially, so all incoming speeds are at most one.
+
+For a resolution $\delta\in(0,1)$, let $N(\delta)$ be the largest length of an initial collision string with every incoming speed at least $\delta$, allowing arbitrary strictly separated initial positions and velocities subject to that bound. Stop at the first unresolved collision. Write $L=\log(1/\delta)$.
+
+\textbf{Prove or disprove} the following two-term estimate, with $C$ defined in Section 1,
+\[
+ \boxed{\qquad N(\delta)=C(L-\log L)+O(1)\qquad(\delta\downarrow0). \qquad}
+\]
+
+\subt{Partial results submitted for checking}
+For this law we prove $N(\delta)=\Theta(L)$ and exclude every infinite collision sequence. The constant and the logarithmic correction in the box remain to be determined.
+
+For constant restitution we propose a solution of the four-particle threshold question discussed in [2]. Collapse is possible at $\rs$, and every trajectory has finitely many impacts above $\rs$. The maximum number there diverges like $2.1375\ldots/\sqrt{r-\rs}$ as $r\downarrow\rs$. At $r=1/5$ the exact maximum is 27. The proof uses a short list of forbidden collision words and a construction that includes the actual gaps and flight times.
+\page{1 \quad Model and constants}
+Label the particles from left to right. Let $p$ be the vector of three successive gaps, subtracting the diameter for hard rods. Use the closing velocities $q=(v_1-v_2,v_2-v_3,v_3-v_4)^\top$. Components of both vectors have indices $0,1,2$. Between events $\dot p=-q$. At a collision of type $i$ we require $p_i=0$, $g=q_i>0$, with every other gap strictly positive. The two velocities change by $-\al g,+\al g$ from left to right with $\al=(1+r)/2$. The map $D_i(r)$ on $q$ thus has
+\[
+ q_i'=-r q_i,\quad q_j'=q_j+\al q_i\ (|j-i|=1),\quad q_j'=q_j\ (|j-i|>1).
+\]
+The total momentum stays fixed and $\sum v_i^2$ decreases by $(1-r^2)g^2/2$. We count only prefixes made up of isolated binary collisions at strictly increasing times. Simultaneous or grazing contacts are excluded. A collapse means infinitely many such impacts accumulating at a finite time. We need no continuation past accumulation.
+
+\subt{The coalescing pair}
+Set $J(q_0,q_1,q_2)=(q_2,q_1,q_0)$ and $F(r)=J D_1(r)D_0(r)$. Let
+\[
+ f(x,r)=\det(x I-F(r))=x^3-\tfrac14(1-r)^2(x^2+x)+r^2.
+\]
+Define $\rs$ as the unique root in $(0,1)$ of
+\[
+ 17r^6-138r^5+831r^4-3148r^3+831r^2-138r+17=0 .
+\]
+Let $\la=0.294067792990310965\ldots$ be the positive double root of $f(x,\rs)$. Define
+\[
+ \be=-\log\la,\qquad
+ \kappa=\frac{2f_r(\la,\rs)}{\la^2 f_{xx}(\la,\rs)},\qquad
+ \nu=\sqrt{\kappa/\be^2-1/4},\qquad
+ C=\frac{2}{\be}(1-\ee^{-\pi/\nu}).
+\]
+We find $\kappa=8.6405446\ldots$. The inverse-square logarithm in the question is chosen so that its drift affects the slowly varying dynamics at a double eigenvalue. Section 13 explains the proposed law for the count. The speed dependence is an idealized test case.
+\page{2 \quad What is necessary for a real trajectory?}
+First take a common constant $r$ with $0.191659\le r\le1$. Each finite collision string gives a word $w=w_0\ldots w_{m-1}$ on the alphabet $0,1,2$. For a row $e_i$ of the identity let
+\[
+ \ell_j=e_{w_j}D_{w_{j-1}}(r)\cdots D_{w_0}(r),\qquad
+ \ell_0=e_{w_0}.
+\]
+Every trajectory producing the word must have $\ell_j q>0$ simultaneously for all $j$, where $q$ is its initial closing velocity. This necessary test applies to every contiguous subword by restarting just before that subword. We call words passing the test velocity feasible. We use this larger class to prove upper bounds only.
+
+\subt{Short exclusions}
+The reflection interchanging 0 and 2 preserves feasibility. None of $00,11,22,020,202$ can be velocity feasible, since the reversed sign at a collision persists until an adjacent collision. A five-letter alternating word using just two adjacent types is impossible as well. Indeed its incoming speeds satisfy
+\[
+ g_{j+2}=\al g_{j+1}-r g_j,\qquad
+ g_5=\al(\al^2-2r)g_2-r(\al^2-r)g_1
+\]
+with incoming speeds numbered from one. Here $\al^2-r\ge0$ and $\al^2-2r<0$ over the stated range. The nine short exclusions imply that every length-five feasible word contains all three types.
+
+\subt{Positive dependencies}
+To forbid a longer word on an entire interval, it suffices to take four rows of its test that admit a dependence with nonnegative coefficients, at least one positive. If all four scalar products with $q$ were positive, their weighted sum could not vanish. This certificate works also when some coefficients vanish. For four rows $a,b,c,d$, use the coefficients
+\[
+ \det(b,c,d),\quad -\det(a,c,d),\quad
+ \det(a,b,d),\quad -\det(a,b,c)
+\]
+or all signs reversed. The linear relation follows from determinant expansion.
+
+We do not require a converse. The attached data give selected obstructions and the check retains every word that has not been proved impossible. The generator is dispensable. The finite argument consists of the identities and the exhaustions in the next two sections.
+\page{3 \quad An exact interval computation}
+For a block $[a,b]$ in the table write $a=A/B$, $b=C_1/D$ with positive integers. Introduce $s\ge0$ and
+\[
+ P=AD+BC_1 s,\qquad Q=BD(1+s),\qquad r=P/Q.
+\]
+This covers $[a,b)$ and tends to $b$ at infinity. Replace each update by the integer polynomial matrix $2Q D_i(P/Q)$ of degree at most one. This rescales row $\ell_j$ by $(2Q)^j$, a positive factor. Its new row has degree at most $j$.
+
+Each record in \texttt{words.json} gives a word and two interior indices $i<j$. Use the four scaled rows with indices $0,i,j,m-1$. The program checks that
+\begin{itemize}
+\item every coefficient of all four signed minors has the same weak sign,
+\item some minor has nonzero constant term, and
+\item some minor has a nonzero coefficient at its full possible degree, the sum of the three row indices defining that minor.
+\end{itemize}
+The first two checks give a nontrivial dependence for every finite $s\ge0$. To see the last check at the right endpoint, replace each row by the coefficient at its full possible degree. This gives $(2BD)^j\ell_j(b)$ for row $j$, since exactly the leading choices in each matrix contribute. Its minors are the full-degree coefficients tested above. Thus \emph{both} endpoints are included even if several other minors vanish there.
+
+\subt{Results of the integer checks}
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Interval & Length & Records & Words left & Deletion rounds & Core\\
+\midrule
+$[.191659,.20]$ & 20 & 686 & 2234 & 36 &4\\
+$[.20,.22]$     & 28 & 600 & 0 &0 &0\\
+$[.22,.24]$     & 15 & 167 & 134 &3 &0\\
+$[.24,.32]$     & 13 & 94 & 132 &3 &0\\
+$[.32,.50]$     & 10 & 41 & 50 &2 &0\\
+$[.50,1]$       & 9 &35 &62 &8 &0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 1,623 records supplement the nine short exclusions in every block by the listed words and their left-right reflections. Counts refer to the attached certificate, with no claim of minimality. The code uses integer polynomial arithmetic throughout this test.
+\page{4 \quad A forced middle in every long string}
+Start with the empty word. From a retained word $w$ of length $j$ and a letter $i$ retain $wi$ exactly when its length-$j$ suffix is also retained and $wi$ itself is not a listed obstruction. This induction produces every word with no listed forbidden subword. Stop at the table length $d$ for that block.
+
+In one simultaneous deletion round remove each remaining length-$d$ word for which the left or the right one-letter extension is impossible in the current set. More precisely, for a retained word its prefix of length $d-1$ must be the suffix of some current word, and its suffix of that length must be the prefix of some current word. Repeat to a fixed set, the core in the table.
+
+Any window of a feasible string that has $h$ additional letters available on \emph{each} side must survive $h$ rounds, by induction using its two neighboring windows. Thus a block with empty core after $h$ rounds allows no string of length $d+2h$. This gives an upper bound of 27 for all $r\in[.2,1]$.
+
+\subt{The first block}
+Its four surviving windows are precisely the four shifts of the length-20 prefix of
+\[
+ \ldots0121\,0121\,0121\ldots .
+\]
+Their length-19 overlaps force the continuation uniquely in both directions. Thus after deleting 36 letters on each end, the middle of every feasible word of length at least 92 is a contiguous piece of this periodic word. A doubly infinite velocity-feasible string must have exactly this form. A one-sided infinite string must have this form after at most 36 events.
+
+\subt{A sharp finite count}
+At $r=1/5$ take
+\[
+ q=(5/6625932,6014119/8584294,1)^\top,\qquad
+ p=q+(0,2763403/3944361,1)^\top .
+\]
+The first impact occurs at time one. Successive free flights and impulses give exactly
+\[
+ 012101210121012101210102101
+\]
+with all times strictly increasing, all noncolliding gaps positive, and all final components of $q$ nonpositive. The rational calculation is in \texttt{flight.py}. Thus the maximum at $1/5$ is 27. A common positive rescaling of the velocities changes only the clock for constant restitution. Any closing vector can be realized by choosing successive differences, then subtracting the mean particle velocity.
+\page{5 \quad The periodic block and its eigenvalues}
+Use one pair of collisions $01$, then reflect the labels. Repeating this reflected block gives the desired $0121$ pattern. At a block start let $x=q_0$ and $y=\al q_0+q_1$. These are the two successive incoming speeds. The next pair starts with
+\[
+ x'=q_2+\al y,\qquad y'=\al x'-r y .
+\]
+The three coordinates $(x,x',y)$ determine $q$. The variable $x$ alone observes all three directions. Indeed writing $x''$ for its value after two blocks,
+\[
+ x''=-r x+\al y+\al y'=-r x+\al^2 x'+\al(1-r)y,
+\]
+so $x,x',x''$ determine $q$ for $0<r<1$.
+
+\subt{The double root}
+Direct expansion gives $f$ from Section 1. Its discriminant equals the sextic there times $(1+r)^2/256$. Dividing the sextic by $r^3$ gives the cubic
+\[
+ 17v^3-138v^2+780v-2872,\qquad v=r+1/r .
+\]
+Its derivative is positive everywhere. The cubic is negative at 2 and positive for large $v$. As $r$ increases from 0 to 1 this gives a unique zero $\rs$, with negative discriminant above it. Rational substitution gives $.191659<\rs<.191660$. At the zero the only negative root is simple, by the signs in $f(-x,\rs)$. The double root is positive. Observability gives a single Jordan block of size two.
+
+Write the negative root as $-\eta$. At $\rs$ we have $\eta=0.42478\ldots>\la$. In fact with $d=(1-r)^2/4$, the positive stationary point is $(d+\sqrt{d^2+3d})/3$ and at coalescence $\eta=2\la-d$. This also gives $f_{xx}(\la,\rs)>0$ and $f_r(\la,\rs)>0$.
+
+\subt{Just above threshold}
+For $\rs<r\le.2$, write the two nonreal roots as $\rho\ee^{\pm i\theta}$ with $0<\theta<\pi$. Then
+\[
+ \theta=\sqrt{\kappa(r-\rs)}+O(r-\rs).
+\]
+Indeed substitute $r=\rs+s^2$, $x=\la+s z$ into $f$, divide by $s^2$ and apply the implicit function theorem at the two simple roots $z=\pm i\sqrt{2f_r/f_{xx}}$ of the limiting equation. The formulas below use $\rho=\la$ at $\rs$.
+\page{6 \quad The count from above and the slow plane}
+In a run of $m$ reflected blocks write $x_j=e_0 F^j q$, $0\le j<m$, for the positive outer incoming speeds. Then $z_j=x_{j+1}+\eta x_j>0$ for $0\le j<m-1$. For $r>\rs$ in the first block, this filter eliminates the negative eigenvalue and
+\[
+ z_j=\rho^j(a\cos(j\theta)+b\sin(j\theta)).
+\]
+If $m\ge2$, the amplitude is nonzero. Successive phase steps smaller than $\pi$ cannot jump across an entire half-period where the sinusoid is nonpositive. The positive run therefore has length at most $\lceil\pi/\theta\rceil$. Section 4 loses at most a bounded number of events in reaching a string of full reflected blocks. For the maximum $M(r)$ over actual trajectories this gives
+\[
+ M(r)\le 2\pi/\theta+O(1).
+\]
+This excludes any infinite collision sequence in $(\rs,.2]$. The remaining range up to one is covered by the finite checks alone.
+
+\subt{An invariant plane with positive gaps}
+Let $E(r)$ be the real invariant plane for the nonreal pair or the generalized eigenspace for $\la$ at $\rs$. Write $S$ for the sum of its two eigenvalues, so $S=2\rho\cos\theta$ above and $S=2\la$ at equality. Then $x''=Sx'-\rho^2 x$ on $E(r)$. Combining this with Section 5, or using trace and determinant in $(x,y)$ coordinates, gives
+\[
+ x'=-D x+B y,\qquad
+ D=\rho^2/r,\qquad B=(S+r+D)/\al .
+\]
+For clarity, $(x,x')$ are coordinates on $E$ by the recurrence and observability. Since $\al(1-r)\ne0$ and $S-\al^2\ne0$ near $\rs$, the equation for $x''$ gives $(x,y)$ as coordinates there. In this basis the second row is $\al$ times the first minus $(0,r)$, giving the displayed coefficients. At $\rs$ and in a neighborhood above, $B>\al$ since $2\la>\al^2$ there at equality.
+
+Consequently a gap vector in $E(r)$ at an outer impact, with first component zero, takes the form
+\[
+ p=(0,h,(B-\al)h)^\top .
+\]
+When $h>0$ both free gaps are strictly positive.
+\page{7 \quad Realizing the count with physical flights}
+Take $q\in E(r)$ and the preceding $p$ with $h>0$. Suppose $x>0$ and $x'>0$. Then $y=(x'+D x)/B>0$. Impact 0 is followed by a flight of duration $h/y$ to impact 1. At its end the gap of type 0 is $r x h/y$ and that of type 2 is
+\[
+ (B-\al)h-(h/y)q_2=D h x/y>0 .
+\]
+The next flight to impact 2 has duration $D h x/(y x')>0$. There the middle gap is
+\[
+ h'=\rho^2 h x/x' .
+\]
+At an impact, applying the velocity matrix to the current gap vector leaves it unchanged because the colliding gap is zero. Thus after the two flights and reflection the gap vector equals $F(p-\Delta t\,q)$ with $\Delta t=B h/x'$ the total elapsed time. This vector belongs to $E(r)$, its first entry vanishes and its middle entry is $h'>0$. Its last entry is strictly positive as well. All free flights have positive noncolliding gaps throughout by linear interpolation. The trial sequence is therefore the actual dynamics, without a simultaneous event.
+
+\subt{Approaching the threshold}
+For $\rs<r$ close enough to $\rs$ choose the solution
+\[
+ x_j=\rho^j\sin((j+1/2)\theta)
+\]
+on the plane, realized by specifying $x_0,x_1$. It gives $\pi/\theta+O(1)$ consecutive positive values. We can start strictly separated by going back a short time before the first contact, since $x_0>0$ and both remaining gaps are positive. This realizes at least $2\pi/\theta-O(1)$ events. Combining both bounds,
+\[
+ \boxed{\displaystyle
+ M(r)=\frac{2\pi}{\sqrt{\kappa}}\,(r-\rs)^{-1/2}+O(1) .}
+\]
+
+\subt{Collapse exactly at the endpoint}
+Take $x_j=\la^j(j+1)$ on the generalized eigenspace. The gap and time rules now give
+\[
+ h_j=\frac{h_0\la^j}{j+1},\qquad
+ \Delta t_j=\frac{B h_0}{\la(j+1)(j+2)} .
+\]
+Each gap and time test is strict and the flight times sum to $B h_0/\la$. This proves attainability of the threshold without a grazing event. Together with Sections 4--6 it determines the largest restitution permitting collapse.
+\page{8 \quad Speed-dependent restitution}
+Now use $r(g)$ from page 1. Every coefficient satisfies $\rs<r\le\rs+1/144<.20$. We cannot apply the constant-$r$ certificate directly to products of these different matrices.
+
+\subt{Uniform energy loss over five impacts}
+Every five successive impacts still contain all three types. A repeat requires an intervening adjacent impact, so failure of this assertion would require alternation on two adjacent types. With each $r_i\ge\rs$ and each $\al_i\le.6$,
+\[
+ g_{j+2}=\al_{j+1}g_{j+1}-r_jg_j\le.6g_{j+1}-\rs g_j .
+\]
+Thus $g_3\le.6g_2$ and
+\[
+ g_5\le(.36-\rs)g_3-.6\rs g_2\le.6(.36-2\rs)g_2<0 ,
+\]
+a contradiction.
+
+Subtract the constant mean velocity from all four velocities. The Euclidean norm of the resulting vector is equivalent to $\norm q$. For any five-step product containing every type, its operator norm on this mean-zero space is strictly below one. Otherwise some unit vector has unchanged norm, so every individual impact has zero relative speed by the energy identity. Each map would then fix the vector and all neighbor differences would be zero. Compactness over the finite list of orderings and the coefficient cube $[\rs,.2]^5$ yields a common contraction factor less than one.
+
+Consequently a prefix with every incoming speed at least $\delta$ has length $O(1+\log(1/\delta))$. This also shows that the incoming speeds on a hypothetical infinite trajectory tend to zero, so its coefficients would tend to $\rs$.
+
+\subt{Why this does not exclude an infinite sequence}
+The energy loss says nothing about impact times. With constant coefficient $\rs$ the example of Section 7 has exponentially small relative speeds, yet infinitely many impacts in finite time. For the variable law we will need a sign argument at the next order.
+
+We first prove a lower bound on the length of a resolvable string. The proof permits all initial separations to be chosen. In particular it does not assert that random initial data have comparable counts.
+\page{9 \quad Keeping the velocities in the right directions}
+Let $F_*=F(\rs)$ and choose the eigenvector $v\in E=E(\rs)$ at $\la$ with $e_0 v=1$. Then $x=1$, $x'=\la$ and $y=(\la+D)/B>0$. Write $P$ and $Q$ for the invariant projections onto $E$ and its complementary negative eigenline. On $E$, $T=F_*/\la$ has powers of norm at most $C_0(1+j)$ for $j\ge0$. On the line its inverse powers decay geometrically.
+
+Fix a small $a>0$ to be chosen. Let $m=\lfloor a L\rfloor$, $\epsilon=\ee^{-L/2}$, and seek velocities at reflected block starts of the form
+\[
+ q_j=\epsilon\la^j u_j,\qquad 0\le j\le m,\qquad
+ \norm{u_j-v}\le d_0
+\]
+for sufficiently small fixed $d_0>0$. For a trial $u_j$ in this ball compute the first speed $x_j$ and then the second speed $y_j$ using $r(x_j)$. Both lie between fixed positive multiples of $\epsilon\la^j$ by continuity and smallness of the first speed. Thus both coefficients differ from $\rs$ by $O(L^{-2})$ uniformly. Write
+\[
+ F_j=J D_1(r(y_j)) D_0(r(x_j)),\qquad
+ b_j(u_j)=\la^{-1}(F_j-F_*)u_j .
+\]
+These are continuous in the ball with $\norm{b_j}\le C_1/L^2$. We want $u_{j+1}=T u_j+b_j$.
+
+\subt{A finite boundary value problem}
+Define a map from the product of the balls by
+\[
+ \tilde u_j=v+
+ \sum_{i=0}^{j-1}T^{j-1-i}P b_i(u_i)
+ -\sum_{i=j}^{m-1}T^{j-1-i}Q b_i(u_i).
+\]
+Its displacement from $v$ is bounded by $C_2(m^2+1)/L^2$. Choose $a$ small, then $L$ large, so this is at most $d_0$. Brouwer's theorem gives a fixed point, which solves the recurrence by subtraction, with $Qu_m=0$. The negative eigendirection has been controlled by an end condition. Forward iteration from exactly $v$ would lack this estimate.
+\page{10 \quad Lifting the finite velocity string}
+Use the matrices along the fixed point of Section 9. Define $E_m=E$ and $E_j=F_j^{-1}E_{j+1}$ backwards to $j=0$. The velocities $q_j$ lie in these planes because $q_m\in E$. We claim that all the planes are uniformly $O(L^{-2})$ from $E$.
+
+View nearby planes as graphs $w\mapsto w+Z w$ over $E$ into the negative line. In the splitting into $E$ and that line write $F_j$ in blocks $A_j,B_j,C_j,D_j$ in row order. The pullback of graph $Z$ has graph
+\[
+ \Phi_j(Z)=(D_j-Z B_j)^{-1}(Z A_j-C_j).
+\]
+For $F_*$ the corresponding graph map is $Z\mapsto-Z F_*|_E/\eta$. Choose a norm on $E$ in which $\norm{F_*|_E}<\eta$, possible by rescaling a Jordan basis since $\la<\eta$. The limiting graph map is then a strict contraction. On a fixed small closed graph ball, invertibility and a common Lipschitz bound below one hold for every $F_j$ when $L$ is large, by continuity of the derivative. Also $\Phi_j(0)=O(L^{-2})$. Iterating the bound from zero proves the claim.
+
+\subt{Actual successive impacts}
+In $E_j$ take the ray with first component zero and middle component positive. Its representative of middle component one is close to $(0,1,B-\al)^\top$ from Section 6 at $\rs$. At the limiting data with velocity $v$, Section 7 gives strictly positive first and second flight times, strictly positive noncolliding gaps at both ends and positive incoming speeds at all three contacts. These strict tests persist for all the nearby planes, directions $u_j$ and coefficient pairs by choosing $d_0$ small. The tests are invariant under independent positive scalings of the gaps and velocities with the coefficients already evaluated.
+
+After the block the reflected gaps belong to $F_j E_j=E_{j+1}$ by the same free-flight identity as in Section 7. Thus the rays join from one block to the next. Starting a short time before the first impact gives strictly separated particles. The initial mean-zero velocities have norm $O(\epsilon)$, satisfying the energy cap.
+
+Finally choose $a$ also to satisfy $\be a<1/2$. Every incoming speed in these $2m$ events exceeds $\delta$ for large $L$ since it is at least a fixed multiple of $\exp(-L/2-\be m)$. This proves $N(\delta)=\Theta(L)$.
+\page{11 \quad Weak limits and zero-speed events}
+Assume an infinite trajectory under the variable law. Center the collision word at indices tending to infinity and divide the closing velocities in each window by their nonzero norm at its center. After extraction we have a doubly infinite limiting word and velocity vectors at every index. Indeed, the alphabet is finite and the normalized central vector lies on a sphere. On fixed windows all the coefficients converge to $\rs$ by Section 8 and the update matrices have uniformly bounded inverses. Therefore every limiting vector is nonzero, updates use constant $\rs$, and incoming speeds are \emph{nonnegative}.
+
+Delete each zero-speed event of this limit. Its update is the identity on the current vector. There cannot be five consecutive such deletions, because every five labels include all three types, whose three equalities would force the vector to vanish. The kept events therefore give a doubly infinite string with strictly positive incoming speeds. By Section 4 it is a shift of the repeated $0121$ word.
+
+\subt{Identifying the limiting direction}
+At its reflected block starts the sequence of positive outer speeds, now indexed by all integers, has the form
+\[
+ x_j=(a+b j)\la^j+d(-\eta)^j .
+\]
+As $j\to+\infty$ the alternating term would dominate if $d\ne0$. Positivity in both time directions forces $b=0$ as well. Thus $a>0$ and observability forces the direction $v$ in Section 9.
+
+No zero-speed event can be inserted. In fact the coordinates of $v$ are
+\[
+ 1,\qquad y-\al,\qquad \la-\al y,\qquad
+ y=\frac{\al\la}{\la+\rs} .
+\]
+The last coordinate is positive since $\la+\rs>\al^2$ at threshold. The second is negative. After impact 0 the three coordinates are $-\rs,y,\la-\al y$, all nonzero. The reflected states cover the other phases. An inserted zero event would require one of these entries to vanish.
+
+It follows that every such centered limit is periodic in its labels. If the actual word had arbitrarily late length-four windows not in the periodic language, extraction at those windows would give a contradiction. The allowed four-letter windows overlap deterministically. Hence the actual word has a periodic tail. At its reflected block starts the normalized directions tend to that of $v$, since every convergent subsequence has this same limit.
+\page{12 \quad The drift rules out an infinite tail}
+On that tail $x_{j+1}/x_j\to\la$ and $y_j/x_j\to y>0$, so both $\log(1/x_j)$ and $\log(1/y_j)$ equal $\be j+o(j)$. The block matrices satisfy
+\[
+ \la^{-1} F_j=T+\frac{1}{\be^2 j^2}\la^{-1} F'(\rs)+o(j^{-2}).
+\]
+Here the derivative is along the common-coefficient family. Both impacts have the same leading change of coefficient, justifying this use of the derivative.
+
+Choose coordinates in which the basis starts with $v$, the second vector is a generalized eigenvector, and $T$ has the block
+$\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$
+and the third entry $-\eta/\la$. In these coordinates $H=\la^{-1}F'(\rs)$ has $H_{21}=-\kappa$ with row and column numbers starting at one. Indeed the determinant of $(1+z)I-T-sH$ has expansion
+\[
+ (1+\eta/\la)(z^2-s H_{21})+O(|z|^3+|sz|+s^2).
+\]
+Compare with $\la^{-3} f(\la(1+z),\rs+s)$ using $f_{xx}(\la,\rs)=2(\la+\eta)$.
+
+Let $b_j$ denote the second coordinate of $q_j$ divided by the first, which is eventually positive. Both this ratio and the third coordinate divided by the first tend to zero by Section 11. Thus
+\[
+ b_{j+1}=\frac{b_j-\kappa/(\be^2 j^2)+o(j^{-2})}{1+b_j+O(j^{-2})}
+ =b_j-b_j^2-\frac{\kappa}{\be^2 j^2}+o(b_j^2+j^{-2}).
+\]
+For a fixed small $\xi>0$ the differences are eventually at most $-(1-\xi)b_j^2-(\kappa/\be^2-\xi)/j^2$. In particular $b_j$ must be positive eventually as it decreases to zero. But completing the square gives
+\[
+ (j+1)b_{j+1}-jb_j\le
+ \frac{1}{4(1-\xi)(j+1)}-\frac{\kappa/\be^2-\xi}{j}.
+\]
+Since $\kappa/\be^2>1/4$, this forces $j b_j$ eventually negative. The contradiction excludes all infinite trajectories under the speed law, even with unbounded elapsed time.
+\page{13 \quad Why the proposed count might be sharp}
+\textbf{Heuristic only.} Along a long reflected sequence, write the main velocity scale as $\exp(-S-\be j)$ times a slowly varying amplitude. The first impact speed is of order $\exp(-S)$ and we expect the last resolvable one near $\exp(-L)$. Put $t=S/\be+j$. Removing the geometric factor in the double-root block and keeping only the leading coupling from Section 12 suggests
+\[
+ Z''(t)+\frac{\kappa}{\be^2t^2}Z(t)=0 .
+\]
+Its real solutions are linear combinations of $\sqrt t\cos(\nu\log t)$ and $\sqrt t\sin(\nu\log t)$. A positive half-cycle spans a ratio of final to initial $t$ of $\exp(\pi/\nu)$. Fitting the longest half-cycle below $L/\be$ would give approximately $C L$ impacts since each block has two.
+
+\subt{A second scale}
+For a half-cycle with starting slope of order one, the amplitude in the interior is of order $t$, or order $L$ if the endpoints are fixed fractions of $L$. Within a bounded distance from either zero it can still be of order one. The logarithm of the speed in the interior then differs from the geometric prediction by roughly $\log L$. Translating the effective half-cycle clock backward by $\log L/\be$ while keeping the physical end speed fixed suggests the correction $-C\log L$ in the question.
+
+This argument does not establish either coefficient. Controlling the phase to a bounded error in the number of collisions may require uniform estimates at both endpoints as well as in the middle. Competing initial slopes and different relative sizes of the three incoming components have to be considered. A candidate lower construction must admit gaps that realize the collision order.
+
+\subt{How a disproof could work}
+A different leading coefficient would suffice. Even with the same leading coefficient, an unbounded remainder after subtracting $C(L-\log L)$ would disprove the proposed estimate. Agreement of a few very long strings would not suffice for the positive direction. Numerical integration from an approximate leading vector is delicate because the negative eigendirection grows relative to the double-root plane.
+
+The inverse-square law is deliberately marginal for this calculation. For fixed restitution well above $\rs$ the count is bounded independently of resolution. The present law tends to $\rs$ at low speed, and the availability of longer strings as resolution improves coexists with finiteness at every fixed initial state.
+\page{14 \quad Diagnostics and attribution}
+\includegraphics[width=\linewidth]{counts.png}
+
+{\small A. Interval between successive real impacts at $r=1/5$, from exact rational flight times. The shortest interval is about $1.30\cdot10^{-13}$. B. Constant $r=.192$ in the plane construction of Section 7. Red marks negative formal speeds beyond the positive run, where the proposed trajectory must stop following this order. The second plot is illustrative.}
+
+\subt{How the claims differ from earlier work}
+Cipra et al.\ [1] identified the $abcb$ mechanism (our $0121$) and the sextic threshold as reported in [2]. Dolmaire and H\"ubner-Rosenau [2, Sec. 1] explicitly discuss whether this is the actual critical value for four particles. We use this prior candidate and propose a matching upper bound over all ordinary collision strings, with endpoint attainment and a sharp leading divergence of the finite count.
+
+Castorrini and Dolmaire [3, Remark 2.2 and Sec. 6] distinguish iterating their reduced map from the full physical dynamics. In particular the reduced map can be iterated after a physical system would stop. Our $r=1/5$ example concerns the full dynamics. The count bound places no limit on how long a reduced map can be iterated.
+
+Our open question introduces a specific speed-dependent law and a detection threshold. The law is distinct from the three-ball setting of [4]. We have not found the finite-resolution asymptotic in the sources examined.
+
+\subt{References}
+{\small
+[1] B. A. Cipra, P. Dini, S. Kennedy and A. Kolan, \href{https://doi.org/10.1016/S0167-2789(98)00248-6}{Stability of one-dimensional inelastic collision sequences of four balls}, Physica D 125 (1999), 183--200.
+
+[2] T. Dolmaire and E. H\"ubner-Rosenau, \href{https://arxiv.org/abs/2411.10324v1}{One-dimensional inelastic collapse of four particles}, especially Sections 1 and 6.
+
+[3] R. Castorrini and T. Dolmaire, \href{https://arxiv.org/abs/2512.24812v2}{Four collapsing one-dimensional particles}, version 2 (2026).
+
+[4] D. Goldman et al., \href{https://doi.org/10.1103/PhysRevE.57.4831}{Absence of inelastic collapse in a realistic three ball model}, Phys.\ Rev.\ E 57 (1998), 4831--4833.
+}
+\end{document}

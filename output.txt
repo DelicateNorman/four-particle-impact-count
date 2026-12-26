@@ -1,0 +1,22 @@
+r* [0.19165957839276694925989 +/- 2.01e-24]
+lambda [0.29406779299031096536086 +/- 1.57e-24]
+eta [0.42478202667958211043935 +/- 1.89e-24]
+kappa [8.6405446040457321241286 +/- 4.84e-23]
+constant-law divergence [2.1375156844511387511624 +/- 2.69e-23]
+nu [2.3490200119707532164253 +/- 2.87e-23]
+candidate C [1.2050772908155399371918 +/- 3.65e-23]
+block 0 length 20 records 686 words 2234 passes 36 core 4
+block 1 length 28 records 600 words 0 passes 0 core 0
+block 2 length 15 records 167 words 134 passes 3 core 0
+block 3 length 13 records 94 words 132 passes 3 core 0
+block 4 length 10 records 41 words 50 passes 2 core 0
+block 5 length 9 records 35 words 62 passes 8 core 0
+block 0 interpolated 686 words 2234 passes 36 core 4
+block 1 interpolated 600 words 0 passes 0 core 0
+block 2 interpolated 167 words 134 passes 3 core 0
+block 3 interpolated 94 words 132 passes 3 core 0
+block 4 interpolated 41 words 50 passes 2 core 0
+block 5 interpolated 35 words 62 passes 8 core 0
+r=1/5 maximum witness 27 012101210121012101210102101
+last time and shortest free flight 2.0000677855 1.301199542e-13
+rejected records and files 52
